@@ -38,6 +38,7 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
       error: "Too many submissions. Please try again in an hour.",
     };
   }
+
   // Basic validation
   const name = input.name?.trim();
   const email = input.email?.trim().toLowerCase();
@@ -90,7 +91,18 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
     );
 
     return { success: true };
-  } catch {
+  } catch (error) {
+    await createLog(
+      LogLevel.ERROR,
+      `Failed to submit contact form for ${name} (${email})`,
+      {
+        category: LogCategory.INQUIRY,
+        metadata: {
+          error: error instanceof Error ? error.message : String(error),
+        },
+        captureContext: false,
+      },
+    );
     return {
       success: false,
       error: "Something went wrong. Please try again or email us directly.",
