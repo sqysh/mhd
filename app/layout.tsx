@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Geist_Mono, Roboto } from "next/font/google";
 import "./globals.css";
 import NavDrawer from "./components/drawers/NavDrawer";
-import JsonLd from "./Jsonld";
+import JsonLd from "../components/seo/Jsonld";
 import StickyHeader from "./components/StickyHeader";
 import ConditionalFooter from "./components/ConditionalFooter";
 import { SITE_URL } from "./lib/constants/common.constants";
@@ -103,9 +103,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/favicon-180x180.png", sizes: "180x180" }],
   },
   // PWA / address-bar theming. Best Practices likes a defined theme color.
   appleWebApp: {

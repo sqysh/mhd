@@ -2,7 +2,7 @@
 
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://www.mhdcustom.com";
+const SITE_URL = "https://www.mhdcabinetry.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/about", "/services", "/portfolio", "/contact"];
