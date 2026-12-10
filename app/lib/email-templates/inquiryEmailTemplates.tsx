@@ -100,8 +100,15 @@ function shell(title: string, inner: string): string {
 
 // 1) Auto-reply to the person who submitted the form ----------------------
 
+// Anyone can trigger this email to any address, so it must carry nothing an
+// attacker could use as a payload: no echo of their message, and the greeting
+// name is reduced to letters only (no URLs, no "click here").
 export function contactAutoReplyEmail(payload: ContactPayload): string {
-  const firstName = escapeHtml(payload.name.trim().split(/\s+/)[0] || "there");
+  const firstName = escapeHtml(
+    (payload.name.trim().split(/\s+/)[0] ?? "")
+      .replace(/[^\p{L}\p{M}'-]/gu, "")
+      .slice(0, 40) || "there",
+  );
 
   const inner = `
     <h1 style="margin:0 0 16px 0; font-family:${F.display}; font-size:24px; line-height:1.25; font-weight:bold; color:${C.ink};">
@@ -110,19 +117,7 @@ export function contactAutoReplyEmail(payload: ContactPayload): string {
     <p style="margin:0 0 16px 0; font-family:${F.sans}; font-size:15px; line-height:24px; color:${C.muted};">
       We got your message and we&rsquo;ll get back to you soon &mdash; usually within a day or two. Every project starts with a conversation, so we&rsquo;ll be in touch to talk through what you have in mind.
     </p>
-    <p style="margin:0 0 24px 0; font-family:${F.sans}; font-size:15px; line-height:24px; color:${C.muted};">
-      In the meantime, here&rsquo;s a copy of what you sent:
-    </p>
-
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${C.line}; background-color:${C.bg};">
-      <tr>
-        <td style="padding:16px 18px; font-family:${F.sans}; font-size:14px; line-height:22px; color:${C.ink};">
-          ${escapeHtml(payload.message).replace(/\n/g, "<br />")}
-        </td>
-      </tr>
-    </table>
-
-    <p style="margin:24px 0 0 0; font-family:${F.sans}; font-size:15px; line-height:24px; color:${C.muted};">
+    <p style="margin:0; font-family:${F.sans}; font-size:15px; line-height:24px; color:${C.muted};">
       Talk soon,<br />
       <strong style="color:${C.ink};">Jackson &amp; the MHD Custom team</strong>
     </p>

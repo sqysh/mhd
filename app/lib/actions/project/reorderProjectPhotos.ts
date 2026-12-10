@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import prisma from "@/prisma/client";
-import { requireAdmin } from "../../utils/dashboard.utils";
+import {
+  requireAdmin,
+  revalidatePublicProjectPages,
+} from "../../utils/dashboard.utils";
 import { Result } from "@/types/project.types";
 
 export async function reorderProjectPhotos(
@@ -13,15 +16,18 @@ export async function reorderProjectPhotos(
   if (!actor) return { success: false, error: "Not authorized." };
 
   try {
+    // scoped to projectId so ids from another project fail instead of
+    // silently reordering that project's photos
     await prisma.$transaction(
       orderedIds.map((id, index) =>
         prisma.projectPhoto.update({
-          where: { id },
+          where: { id, projectId },
           data: { order: index },
         }),
       ),
     );
     revalidatePath(`/dashboard/projects/${projectId}`);
+    revalidatePublicProjectPages();
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Could not reorder photos." };

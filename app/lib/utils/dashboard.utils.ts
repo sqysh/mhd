@@ -1,3 +1,5 @@
+import "server-only";
+import { revalidatePath } from "next/cache";
 import { getActor } from "../actions/user/getActor";
 
 export async function requireAdmin() {
@@ -6,6 +8,13 @@ export async function requireAdmin() {
     return null;
   }
   return actor;
+}
+
+// "/" and "/portfolio" are statically rendered from project data — without
+// this, edits (and deletions) don't reach the public site until a redeploy.
+export function revalidatePublicProjectPages() {
+  revalidatePath("/");
+  revalidatePath("/portfolio");
 }
 
 // Simple in-memory rate limiter — no Redis, no extra dependencies.

@@ -53,6 +53,7 @@ export async function createTestimonial(
       },
     );
     revalidatePath("/dashboard/testimonials");
+    revalidatePath("/"); // homepage is static and lists testimonials
     return { success: true, data: row };
   } catch {
     return { success: false, error: "Could not create testimonial." };

@@ -2,7 +2,7 @@ import { listTestimonials } from "@/app/lib/actions/testimonial/listTestimonials
 import TestimonialsClient from "./TestimonialsClient";
 
 export default async function TestimonialsPage() {
-  const res = await listTestimonials();
+  const res = await listTestimonials({ includeHidden: true });
 
   if (!res.success) {
     return (

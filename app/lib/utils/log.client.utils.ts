@@ -1,4 +1,4 @@
-import { RequestContext } from "./log.server.utils";
+import type { RequestContext } from "./log.server.utils";
 
 export function buildLogMessage(
   action: string,

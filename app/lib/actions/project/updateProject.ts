@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import prisma from "@/prisma/client";
 import { LogLevel, LogCategory } from "@prisma/client";
 import { ProjectInput, ProjectRecord, Result } from "@/types/project.types";
-import { requireAdmin } from "../../utils/dashboard.utils";
+import {
+  requireAdmin,
+  revalidatePublicProjectPages,
+} from "../../utils/dashboard.utils";
 import { projectSelect } from "../../selects/projects.selects";
 import { createLog } from "../../utils/log.server.utils";
 
@@ -35,6 +38,7 @@ export async function updateProject(
     );
     revalidatePath("/dashboard/projects");
     revalidatePath(`/dashboard/projects/${id}`);
+    revalidatePublicProjectPages();
     return { success: true, data: row };
   } catch {
     return { success: false, error: "Could not update project." };

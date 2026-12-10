@@ -10,19 +10,19 @@ import {
   Loader2,
   Save,
 } from "lucide-react";
-import { uploadFileToFirebase } from "@/app/lib/utils/firebase.utils";
+import uploadFileToFirebase from "@/app/lib/utils/firebase.utils";
 import Picture from "@/app/components/ui/Picture";
 import type {
   ProjectPhotoRecord,
   ProjectRecord,
   Upload,
 } from "@/types/project.types";
-import {
-  addProjectPhotos,
-  deleteProjectPhoto,
-  setFeaturedPhoto,
-  updateProject,
-} from "@/app/lib/actions/project";
+// Import actions from their own files, not the barrel — the barrel also
+// re-exports server-only readers (getProject, listProjects).
+import { addProjectPhotos } from "@/app/lib/actions/project/addProjectPhotos";
+import { deleteProjectPhoto } from "@/app/lib/actions/project/deleteProjectPhoto";
+import { setFeaturedPhoto } from "@/app/lib/actions/project/setFeaturedPhoto";
+import { updateProject } from "@/app/lib/actions/project/updateProject";
 
 export default function ProjectEditorClient({
   project,

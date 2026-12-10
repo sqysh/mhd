@@ -4,7 +4,9 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowLeft, Plus, ShieldCheck, Shield, UserMinus } from "lucide-react";
 import { UserRecord } from "@/types/user.types";
-import { grantAdmin, revokeAdmin } from "@/app/lib/actions/user";
+// Not the barrel — it also re-exports the server-only listAdmins.
+import { grantAdmin } from "@/app/lib/actions/user/grantAdmin";
+import { revokeAdmin } from "@/app/lib/actions/user/revokeAdmin";
 import AdminDrawer from "@/app/components/drawers/AdminDrawer";
 import ConfirmModal from "@/app/components/modals/ConfirmModal";
 

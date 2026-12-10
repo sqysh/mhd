@@ -1,12 +1,18 @@
 "use server";
 
 import { NewPhoto, ProjectPhotoRecord, Result } from "@/types/project.types";
-import { requireAdmin } from "../../utils/dashboard.utils";
+import {
+  requireAdmin,
+  revalidatePublicProjectPages,
+} from "../../utils/dashboard.utils";
 import prisma from "@/prisma/client";
 import { photoSelect } from "../../selects/projects.selects";
 import { createLog } from "../../utils/log.server.utils";
 import { LogCategory, LogLevel } from "@prisma/client";
 import { revalidatePath } from "next/cache";
+
+const STORAGE_URL_PREFIX =
+  "https://firebasestorage.googleapis.com/v0/b/mhd-custom.firebasestorage.app/o/";
 
 /**
  * Add photos to a project. The files are uploaded to Firebase on the client;
@@ -19,8 +25,14 @@ export async function addProjectPhotos(
 ): Promise<Result<ProjectPhotoRecord[]>> {
   const actor = await requireAdmin();
   if (!actor) return { success: false, error: "Not authorized." };
-  if (photos.length === 0) {
+  if (!Array.isArray(photos) || photos.length === 0) {
     return { success: false, error: "No photos to add." };
+  }
+  // only accept download URLs from our own bucket
+  const fromOurBucket = (url: unknown) =>
+    typeof url === "string" && url.startsWith(STORAGE_URL_PREFIX);
+  if (!photos.every((p) => fromOurBucket(p.url))) {
+    return { success: false, error: "Invalid photo URL." };
   }
 
   try {
@@ -56,6 +68,7 @@ export async function addProjectPhotos(
       },
     );
     revalidatePath(`/dashboard/projects/${projectId}`);
+    revalidatePublicProjectPages();
     return { success: true, data: rows };
   } catch {
     return { success: false, error: "Could not add photos." };

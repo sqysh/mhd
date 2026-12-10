@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import prisma from "@/prisma/client";
 import { LogLevel, LogCategory } from "@prisma/client";
 import { Result } from "@/types/project.types";
-import { requireAdmin } from "../../utils/dashboard.utils";
+import {
+  requireAdmin,
+  revalidatePublicProjectPages,
+} from "../../utils/dashboard.utils";
 import { createLog } from "../../utils/log.server.utils";
 
 export async function deleteProjectPhoto(photoId: string): Promise<Result> {
@@ -22,6 +25,7 @@ export async function deleteProjectPhoto(photoId: string): Promise<Result> {
       { category: LogCategory.PROJECT, metadata: { photoId } },
     );
     revalidatePath(`/dashboard/projects/${photo.projectId}`);
+    revalidatePublicProjectPages();
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Could not delete photo." };

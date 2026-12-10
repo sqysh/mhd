@@ -1,5 +1,6 @@
-"use server";
-
+// Plain server module, NOT "use server": that directive would expose every
+// export here (createLog included) as a publicly callable server action.
+import "server-only";
 import { headers } from "next/headers";
 import prisma from "@/prisma/client";
 import { LogLevel, LogCategory, Prisma } from "@prisma/client";

@@ -1,7 +1,10 @@
 "use server";
 
 import { Result } from "@/types/project.types";
-import { requireAdmin } from "../../utils/dashboard.utils";
+import {
+  requireAdmin,
+  revalidatePublicProjectPages,
+} from "../../utils/dashboard.utils";
 import prisma from "@/prisma/client";
 import { revalidatePath } from "next/cache";
 
@@ -20,11 +23,12 @@ export async function setFeaturedPhoto(
         data: { featured: false },
       }),
       prisma.projectPhoto.update({
-        where: { id: photoId },
+        where: { id: photoId, projectId },
         data: { featured: true },
       }),
     ]);
     revalidatePath(`/dashboard/projects/${projectId}`);
+    revalidatePublicProjectPages();
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Could not set featured photo." };

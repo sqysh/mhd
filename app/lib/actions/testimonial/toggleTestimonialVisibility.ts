@@ -31,6 +31,7 @@ export async function toggleTestimonialVisibility(
       },
     );
     revalidatePath("/dashboard/testimonials");
+    revalidatePath("/"); // homepage is static and lists testimonials
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Could not update visibility." };

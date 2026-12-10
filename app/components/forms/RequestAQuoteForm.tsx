@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Send, CheckCircle } from "lucide-react";
 import { submitContactForm } from "@/app/lib/actions/inquiry/submitContactForm";
+import { CONTACT_LIMITS } from "@/app/lib/constants/inquiry.constants";
 
 const EMPTY = {
   name: "",
@@ -120,6 +121,7 @@ export default function RequestAQuoteForm() {
         <textarea
           id="contact-message"
           rows={5}
+          maxLength={CONTACT_LIMITS.message}
           placeholder="How can we help you? Feel free to get in touch!"
           value={form.message}
           onChange={(e) => set("message", e.target.value)}

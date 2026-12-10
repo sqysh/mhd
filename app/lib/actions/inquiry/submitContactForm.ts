@@ -5,6 +5,7 @@ import { Resend } from "resend";
 import { LogLevel, LogCategory } from "@prisma/client";
 import { createLog } from "../../utils/log.server.utils";
 import { EMAIL_REGEX } from "../../constants/regex.constants";
+import { CONTACT_LIMITS } from "../../constants/inquiry.constants";
 import { ContactInput } from "@/types/inquiry.types";
 import { headers } from "next/headers";
 import { checkRateLimit } from "../../utils/dashboard.utils";
@@ -14,6 +15,10 @@ import {
 } from "../../email-templates/inquiryEmailTemplates";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 type Result = { success: true } | { success: false; error: string };
 
@@ -39,10 +44,12 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
     };
   }
 
-  // Basic validation
-  const name = input.name?.trim();
-  const email = input.email?.trim().toLowerCase();
-  const message = input.message?.trim();
+  // Basic validation — server actions take arbitrary JSON, so don't assume strings.
+  const name = str(input.name);
+  const email = str(input.email).toLowerCase();
+  const message = str(input.message);
+  const phone = str(input.phone) || null;
+  const company = str(input.company) || null;
 
   if (!name) return { success: false, error: "Name is required." };
   if (!email || !EMAIL_REGEX.test(email)) {
@@ -50,17 +57,29 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
   }
   if (!message) return { success: false, error: "Message is required." };
 
+  const L = CONTACT_LIMITS;
+  if (
+    name.length > L.name ||
+    email.length > L.email ||
+    message.length > L.message ||
+    (phone?.length ?? 0) > L.phone ||
+    (company?.length ?? 0) > L.company
+  ) {
+    return { success: false, error: "One or more fields are too long." };
+  }
+
+  const payload = { name, email, phone, company, message };
+
   try {
+    // One auto-reply per address per day, so the form can't be used to flood
+    // someone else's inbox from our domain. Counted before this insert.
+    const recentFromEmail = await prisma.inquiry.count({
+      where: { email, createdAt: { gte: new Date(Date.now() - DAY_MS) } },
+    });
+
     // Persist the inquiry
     const inquiry = await prisma.inquiry.create({
-      data: {
-        name,
-        email,
-        phone: input.phone?.trim() || null,
-        company: input.company?.trim() || null,
-        message,
-        status: "NEW",
-      },
+      data: { ...payload, status: "NEW" },
     });
 
     // notify Jackson
@@ -69,16 +88,18 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
       to: process.env.ADMIN_EMAIL!,
       replyTo: email, // so Jackson can reply straight to them
       subject: `New inquiry from ${name}`,
-      html: contactNotifyEmail(input),
+      html: contactNotifyEmail(payload),
     });
 
     // auto-reply to the submitter
-    await resend.emails.send({
-      from: "MHD Custom <info@mhdcabinetry.com>",
-      to: email,
-      subject: "Thanks for reaching out — MHD Custom",
-      html: contactAutoReplyEmail(input),
-    });
+    if (recentFromEmail === 0) {
+      await resend.emails.send({
+        from: "MHD Custom <info@mhdcabinetry.com>",
+        to: email,
+        subject: "Thanks for reaching out — MHD Custom",
+        html: contactAutoReplyEmail(payload),
+      });
+    }
 
     await createLog(
       LogLevel.INFO,

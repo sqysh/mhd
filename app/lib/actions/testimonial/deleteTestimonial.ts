@@ -22,6 +22,7 @@ export async function deleteTestimonial(id: string): Promise<Result> {
       { category: LogCategory.TESTIMONIAL, metadata: { testimonialId: id } },
     );
     revalidatePath("/dashboard/testimonials");
+    revalidatePath("/"); // homepage is static and lists testimonials
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Could not delete testimonial." };

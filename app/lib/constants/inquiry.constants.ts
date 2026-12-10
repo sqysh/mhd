@@ -1,5 +1,14 @@
 import { InquiryStatus } from "@prisma/client";
 
+// Mirrors the Inquiry column sizes; message is capped to keep emails sane.
+export const CONTACT_LIMITS = {
+  name: 120,
+  company: 160,
+  email: 254,
+  phone: 30,
+  message: 5000,
+} as const;
+
 export const VALID_STATUSES: InquiryStatus[] = [
   "NEW",
   "CONTACTED",

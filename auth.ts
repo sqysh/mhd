@@ -16,12 +16,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   session: { strategy: "database" },
   callbacks: {
-    // Only allow sign-in if a user row exists AND their role is SUPER_USER.
+    // Only allow sign-in for existing users with an admin role — revoked
+    // admins (demoted to CLIENT) can't open a session at all.
     async signIn({ user }) {
+      if (!user.email) return false;
       const existing = await prisma.user.findUnique({
-        where: { email: user.email! },
+        where: { email: user.email.toLowerCase() },
+        select: { role: true },
       });
-      return !!existing;
+      return existing?.role === "ADMIN" || existing?.role === "SUPER_USER";
     },
     async session({ session, user }) {
       session.user.id = user.id;

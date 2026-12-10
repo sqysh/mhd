@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// Paste into Firebase console → Storage → Rules.
+//
+// Uploads go straight from the dashboard via the Firebase client SDK with no
+// Firebase sign-in (auth is NextAuth), so Storage can't tell an admin from
+// anyone else holding the public config. These rules cap what such an upload
+// can do: new files only, in the expected folders, right type, bounded size.
+// No overwriting, deleting or listing. Anything not matched below is denied.
+//
+// `get` is needed for getDownloadURL() right after upload. Public pages use
+// the tokenized download links, which don't depend on these rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /images/{file} {
+      allow get: if true;
+      allow create: if request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /videos/{file} {
+      allow get: if true;
+      allow create: if request.resource.size < 200 * 1024 * 1024
+        && request.resource.contentType.matches('video/.*');
+    }
+
+    match /documents/{file} {
+      allow get: if true;
+      allow create: if request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+    }
+  }
+}
