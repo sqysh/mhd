@@ -77,6 +77,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
+    // AVIF first: hero images come out ~30-50% smaller than WebP, which is
+    // most of the mobile LCP time on the image-led pages.
+    formats: ["image/avif", "image/webp"],
+    // default sizes + 1440, so ~1366px laptops don't jump to the 1920 file
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 3840],
+    // 50 for photos under a dark overlay (PageHero) — the loss isn't visible
+    qualities: [50, 75],
     remotePatterns: [
       {
         protocol: "https",

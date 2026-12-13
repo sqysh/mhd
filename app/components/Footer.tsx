@@ -129,13 +129,13 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 border-t border-bone/15 pt-8 sm:mt-16">
-          <p className="font-sans text-xs text-bone/50">
+          <p className="font-sans text-xs text-bone/60">
             © {year} MHD Custom. All rights reserved. Built by{" "}
             <a
               href={SQYSH_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-bone/70 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="text-bone/80 underline underline-offset-2 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Sqysh
             </a>

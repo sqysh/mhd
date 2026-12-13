@@ -50,7 +50,6 @@ export function ProjectTile({
         href={`/portfolio/${project.title}`}
         onMouseMove={reduce ? undefined : onMove}
         onMouseLeave={reduce ? undefined : onLeave}
-        aria-label={`View project: ${project.title}`}
         className={`group relative block h-full w-full overflow-hidden ${heightClass} max-sm:cursor-pointer focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent`}
       >
         <Picture

@@ -16,7 +16,7 @@ import RequestAQuoteForm from "@/app/components/forms/RequestAQuoteForm";
 export function ContactClient() {
   const { makeContainer, rise, fromLeft, reveal } = useMotionPresets();
   return (
-    <>
+    <main>
       <PageHero
         title="Contact"
         src="/images/contact.jpg"
@@ -34,7 +34,7 @@ export function ContactClient() {
             >
               <motion.p
                 variants={rise}
-                className="font-mono text-[10px] uppercase tracking-label text-accent"
+                className="font-mono text-[10px] uppercase tracking-label text-accent-strong"
               >
                 Contact us
               </motion.p>
@@ -112,6 +112,6 @@ export function ContactClient() {
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

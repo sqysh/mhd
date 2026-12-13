@@ -95,14 +95,14 @@ function StatItem({ stat, start }: { stat: Stat; start: boolean }) {
       className="relative flex h-40 w-full items-center justify-center overflow-hidden sm:h-48"
     >
       {/* Giant faded number watermark — drifts on scroll for depth */}
+      {/* Drawn with CSS content, not text: it's decoration at deliberately low
+          contrast, and the sr-only line below carries the real value. */}
       <motion.span
         aria-hidden="true"
+        data-n={`${display}${stat.suffix ?? ""}`}
         style={reduce ? undefined : { y: numberY }}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center font-display text-[7rem] leading-none text-surface-alt will-change-transform sm:text-[11rem]"
-      >
-        {display}
-        {stat.suffix}
-      </motion.span>
+        className="pointer-events-none absolute inset-0 flex items-center justify-center font-display text-[7rem] leading-none text-surface-alt will-change-transform before:content-[attr(data-n)] sm:text-[11rem]"
+      />
 
       {/* Label on top — stays put, so it separates from the drifting number */}
       <span className="relative font-display text-fg text-sm uppercase tracking-[0.08em] sm:text-xl">

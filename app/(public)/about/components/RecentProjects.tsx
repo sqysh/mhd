@@ -109,7 +109,6 @@ export default function RecentProjects({
             >
               <Link
                 href={`/portfolio/${project.title}`}
-                aria-label={`View project: ${project.title}`}
                 className="group relative block aspect-4/3 w-full overflow-hidden focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <Picture

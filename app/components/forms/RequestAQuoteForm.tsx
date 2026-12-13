@@ -210,7 +210,7 @@ function Field({
         className="mb-1.5 block font-sans text-xs uppercase tracking-[0.12em] text-fg-muted"
       >
         {label}
-        {required && <span className="ml-1 text-accent">*</span>}
+        {required && <span className="ml-1 text-accent-strong">*</span>}
       </label>
       {children}
     </div>

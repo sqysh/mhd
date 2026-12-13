@@ -31,7 +31,7 @@ export function WorkCard({
     <Link
       href={`/portfolio/${title}`}
       ref={ref}
-      className="group relative w-[78vw] shrink-0 snap-start overflow-hidden first:snap-center sm:w-[48vw] md:w-[38vw] lg:w-[30vw]"
+      className="group relative block overflow-hidden"
     >
       <div className="relative aspect-4/5 w-full overflow-hidden sm:aspect-3/4 lg:aspect-4/5">
         {/* Parallax image — oversized so it stays full as it drifts */}

@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Picture from "@/app/components/ui/Picture";
-import { useMotionPresets } from "@/app/lib/hooks/useMotionPresets";
 import type { ProjectRecord } from "@/types/project.types";
 import PhotoGrid from "@/app/(public)/portfolio/[title]/components/PhotoGrid";
 
@@ -15,8 +13,6 @@ export function ProjectDetailClient({
   project: ProjectRecord;
   shareUrl: string;
 }) {
-  const { reveal, makeContainer, rise, fromLeft } = useMotionPresets();
-
   const photos = project.photos;
   const featured = photos[0];
   // photos shown in the lower grid (everything after the featured one)
@@ -48,11 +44,9 @@ export function ProjectDetailClient({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           {/* Featured image */}
           {featured && (
-            <motion.div
-              variants={fromLeft}
-              {...reveal}
-              className="relative aspect-square w-full overflow-hidden"
-            >
+            // CSS entrance, not a framer reveal: this is the LCP image, and a
+            // reveal keeps it at opacity 0 until hydration.
+            <div className="hero-rise-item relative aspect-square w-full overflow-hidden">
               <Picture
                 fill
                 src={featured.url}
@@ -61,22 +55,23 @@ export function ProjectDetailClient({
                 sizes="(min-width: 1024px) 60vw, 100vw"
                 className="object-cover"
               />
-            </motion.div>
+            </div>
           )}
 
-          {/* Meta column */}
-          <motion.div variants={makeContainer(0.1, 0.05)} {...reveal}>
+          {/* Meta column — above the fold too, so same CSS entrance (a long
+              description can outsize the image and become the LCP element) */}
+          <div
+            className="hero-rise-item"
+            style={{ animationDelay: "0.1s" }}
+          >
             {project.description && (
-              <motion.p
-                variants={rise}
-                className="font-sans text-base leading-relaxed text-fg-muted"
-              >
+              <p className="font-sans text-base leading-relaxed text-fg-muted">
                 {project.description}
-              </motion.p>
+              </p>
             )}
 
             {/* Detail rows */}
-            <motion.dl variants={rise} className="mt-8 space-y-3">
+            <dl className="mt-8 space-y-3">
               {project.location && (
                 <div className="flex gap-6">
                   <dt className="w-20 shrink-0 font-sans text-sm font-medium text-fg">
@@ -97,44 +92,36 @@ export function ProjectDetailClient({
                   </dd>
                 </div>
               )}
-            </motion.dl>
+            </dl>
 
             {/* Share row */}
-            <motion.div
-              variants={rise}
-              className="mt-8 flex items-center gap-4"
-            >
+            <div className="mt-8 flex items-center gap-4">
               <ShareLink
                 label="Share on Facebook"
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
               >
                 <FacebookIcon />
               </ShareLink>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* ── Title + body ──────────────────────────────────────────────── */}
-        <motion.div
-          variants={makeContainer(0.1, 0.05)}
-          {...reveal}
-          className="mt-16 max-w-3xl"
+        {/* Can sit in the first mobile viewport (short/no description), so it
+            uses the CSS entrance too — a scroll reveal would hold back LCP. */}
+        <div
+          className="hero-rise-item mt-16 max-w-3xl"
+          style={{ animationDelay: "0.15s" }}
         >
-          <motion.h1
-            variants={rise}
-            className="font-display text-[clamp(1.75rem,4vw,2.5rem)] uppercase leading-tight tracking-[0.02em] text-fg"
-          >
+          <h1 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] uppercase leading-tight tracking-[0.02em] text-fg">
             {project.title}
-          </motion.h1>
+          </h1>
           {project.description && (
-            <motion.p
-              variants={rise}
-              className="mt-5 font-sans text-base leading-relaxed text-fg-muted"
-            >
+            <p className="mt-5 font-sans text-base leading-relaxed text-fg-muted">
               {project.description}
-            </motion.p>
+            </p>
           )}
-        </motion.div>
+        </div>
 
         {/* ── Remaining photos ──────────────────────────────────────────── */}
         {gridPhotos.length > 0 && (

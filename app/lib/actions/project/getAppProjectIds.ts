@@ -8,3 +8,12 @@ export async function getAllProjectIds(): Promise<string[]> {
     return [];
   }
 }
+
+export async function getAllProjectTitles(): Promise<string[]> {
+  try {
+    const rows = await prisma.project.findMany({ select: { title: true } });
+    return rows.map((r) => r.title);
+  } catch {
+    return [];
+  }
+}

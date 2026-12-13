@@ -67,7 +67,7 @@ export default function Materials({
             className="mt-5 font-display text-[clamp(1.75rem,5.5vw,3.25rem)] uppercase leading-[1.05] tracking-[0.01em] text-fg"
           >
             We build with premium{" "}
-            <span className="text-accent">materials only</span>
+            <span className="text-accent-strong">materials only</span>
           </motion.h2>
         </motion.div>
 

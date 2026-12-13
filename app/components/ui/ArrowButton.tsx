@@ -19,7 +19,7 @@ type ArrowButtonProps = {
 // (never bone-on-bone, which vanishes into a light-mode background).
 const VARIANTS: Record<Variant, string> = {
   camel:
-    "bg-camel-light text-bone hover:bg-espresso dark:hover:bg-accent dark:hover:text-accent-fg",
+    "bg-camel-light text-ink hover:bg-espresso hover:text-bone dark:hover:bg-accent dark:hover:text-accent-fg",
   taupe: "bg-taupe-raw text-bone hover:bg-bone hover:text-espresso-raw",
   brass: "bg-accent text-accent-fg hover:bg-brass-light",
   ink: "bg-espresso text-bone hover:bg-accent hover:text-accent-fg",

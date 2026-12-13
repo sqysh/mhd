@@ -58,7 +58,7 @@ export default function WhatWeDo({
         <motion.div variants={makeContainer(0.1, 0.05)} {...reveal}>
           <motion.p
             variants={rise}
-            className="font-mono text-[10px] uppercase tracking-label text-accent"
+            className="font-mono text-[10px] uppercase tracking-label text-accent-strong"
           >
             What we do
           </motion.p>
@@ -68,7 +68,7 @@ export default function WhatWeDo({
             variants={rise}
             className="mt-4 font-display text-[clamp(2rem,5vw,3.25rem)] uppercase leading-[1.05] tracking-[0.02em] text-fg"
           >
-            We build the rooms you <span className="text-accent">live in</span>
+            We build the rooms you <span className="text-accent-strong">live in</span>
           </motion.h2>
 
           <motion.p

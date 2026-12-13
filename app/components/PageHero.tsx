@@ -71,6 +71,7 @@ export default function PageHero({
           src={src}
           alt={alt}
           priority
+          quality={50}
           className="object-cover object-center"
           sizes="100vw"
         />

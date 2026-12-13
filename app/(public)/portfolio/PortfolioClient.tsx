@@ -10,7 +10,7 @@ export function PortfolioClient({
   galleryProjects: PortfolioProject[];
 }) {
   return (
-    <>
+    <main>
       <PageHero
         title="Portfolio"
         src="/images/portfolio.jpg"
@@ -19,6 +19,6 @@ export function PortfolioClient({
       />
 
       <ProjectsGallery projects={galleryProjects} />
-    </>
+    </main>
   );
 }

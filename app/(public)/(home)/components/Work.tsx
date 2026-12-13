@@ -77,7 +77,12 @@ export default function Work({
         style={{ scrollPaddingLeft: 0 }}
       >
         {MAPPED_PROJECTS?.map((project) => (
-          <WorkCard key={project.title} project={project} reduce={!!reduce} />
+          <li
+            key={project.title}
+            className="w-[78vw] shrink-0 snap-start first:snap-center sm:w-[48vw] md:w-[38vw] lg:w-[30vw]"
+          >
+            <WorkCard project={project} reduce={!!reduce} />
+          </li>
         ))}
       </motion.ul>
     </section>

@@ -66,7 +66,7 @@ export default function Testimonials({
     >
       <div className="mx-auto max-w-3xl text-center">
         {/* Eyebrow */}
-        <p className="font-mono text-[10px] uppercase tracking-label text-accent">
+        <p className="font-mono text-[10px] uppercase tracking-label text-accent-strong">
           Kind words
         </p>
         <h2
@@ -131,7 +131,7 @@ export default function Testimonials({
             </button>
 
             {/* Dots */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {testimonials.map((t, i) => (
                 <button
                   key={t.id}
@@ -139,10 +139,15 @@ export default function Testimonials({
                   onClick={() => go(i, i > index ? 1 : -1)}
                   aria-label={`Go to testimonial ${i + 1}`}
                   aria-current={i === index}
-                  className={`h-2 w-2 transition-colors focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                    i === index ? "bg-accent" : "bg-fg/20 hover:bg-fg/40"
-                  }`}
-                />
+                  className="group inline-flex h-6 w-6 items-center justify-center focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 transition-colors ${
+                      i === index ? "bg-accent" : "bg-fg/20 group-hover:bg-fg/40"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 

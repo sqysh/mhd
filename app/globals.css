@@ -24,13 +24,14 @@
   --brand: #6b4a2e; /* walnut — brand anchor */
   --accent: #b08d57; /* brass — CTAs, highlight words */
   --accent-fg: #1c1a17; /* charcoal text on brass */
+  --accent-strong: #7d6033; /* deep brass — accent TEXT on bone (AA 4.5:1) */
   --taupe: #917e68; /* muted greige — secondary accent / border */
   --espresso: #504037; /* deep brown — surface band / card */
   --brown-text: #534339;
   --footer: #35302a;
   --danger: #8e3b2e; /* warm brick — errors, sits with the palette */
   --danger-surface: #f3e4df; /* faint brick tint for alert backgrounds */
-  --muted-gray: #909090;
+  --muted-gray: #767676; /* 3.9:1 on bone — large text only */
   --warm-gray: #716a60;
 
   /* lines (raw channels — use with alpha: border-line/15) */
@@ -51,6 +52,7 @@
   --color-brand: var(--brand);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-strong: var(--accent-strong);
   --color-taupe: var(--taupe);
   --color-espresso: var(--espresso);
   --color-brown-text: var(--brown-text);
@@ -69,7 +71,7 @@
   --color-walnut-dark: #4a3520;
   --color-camel: #a87d4f;
   --color-camel-light: #b18856;
-  --color-taupe-raw: #917e68;
+  --color-taupe-raw: #756451; /* deep enough for bone text (4.8:1) */
   --color-espresso-raw: #504037;
   --color-brass: #b08d57;
   --color-brass-light: #c8a877;
@@ -104,6 +106,7 @@
     --brand: #be9468; /* camel-light — walnut goes muddy on charcoal */
     --accent: #c8a877; /* brass-light — brighter so CTAs pop on dark */
     --accent-fg: #1c1a17;
+    --accent-strong: #c8a877; /* brass-light already reads on charcoal */
     --taupe: #b3a189; /* lifted greige — stays legible on charcoal */
     --espresso: #5e4c41; /* lifted brown — keeps edge against charcoal page */
     --brown-text: #c9bab0;

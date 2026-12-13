@@ -6,7 +6,7 @@ import Materials from "./components/Materials";
 
 export function ServicesClient() {
   return (
-    <>
+    <main>
       <PageHero
         title="Services"
         src="/images/services.jpg"
@@ -21,6 +21,6 @@ export function ServicesClient() {
         height="md"
       />
       <Materials />
-    </>
+    </main>
   );
 }

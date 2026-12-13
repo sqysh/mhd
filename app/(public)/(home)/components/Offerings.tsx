@@ -45,7 +45,7 @@ export default function Offerings() {
             className="mt-5 font-display text-[clamp(1.75rem,5.5vw,3.25rem)] uppercase leading-[1.02] tracking-[0.01em] text-fg"
           >
             Fine cabinetry and woodwork, delivered with excellence, precision
-            and <span className="text-accent">care</span>
+            and <span className="text-accent-strong">care</span>
           </motion.h2>
 
           <motion.div variants={rise} className="mt-7">

@@ -89,7 +89,6 @@ export default function Hero() {
           <ArrowButton
             href="/contact"
             variant="camel"
-            ariaLabel="View our work"
             className="hero-rise-item mt-8"
             style={{ animationDelay: "0.85s" }}
           >
@@ -100,7 +99,6 @@ export default function Hero() {
           <ArrowButton
             href="/portfolio"
             variant="camel"
-            ariaLabel="View our work"
             className="hero-rise-item mt-8"
             style={{ animationDelay: "0.85s" }}
           >

@@ -36,7 +36,7 @@ export default function OfferingsShowcase() {
             className="mt-5 font-display text-[clamp(1.75rem,5.5vw,3.25rem)] uppercase leading-[1.05] tracking-[0.01em] text-fg"
           >
             Custom cabinetry and fine woodwork, built to fit your{" "}
-            <span className="text-accent">home</span>
+            <span className="text-accent-strong">home</span>
           </motion.h2>
 
           <motion.div variants={rise} className="mt-7">

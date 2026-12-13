@@ -9,9 +9,13 @@ import { SITE_URL } from "./lib/constants/common.constants";
 import BuildCredit from "./components/BuildCredit";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
+// Mono is only small labels — don't preload it, so it doesn't compete with
+// the hero image and the display/body fonts for early bandwidth.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 export const bebasNeue = Bebas_Neue({

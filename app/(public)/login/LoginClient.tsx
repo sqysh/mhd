@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import MhdLogo from "@/app/components/MHDLogo";
 import { SQYSH_URL } from "@/app/lib/constants/common.constants";
 
 export default function LoginClient() {
-  const reduce = useReducedMotion();
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
@@ -38,12 +36,9 @@ export default function LoginClient() {
           Sqysh
         </a>
       </p>
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduce ? 0.01 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-sm"
-      >
+      {/* CSS entrance (not framer): starts on first paint instead of after
+          hydration, so the heading counts as painted right away (LCP). */}
+      <div className="hero-rise-item w-full max-w-sm">
         <div className="mb-10 flex flex-col items-center text-center">
           <Link
             href="/"
@@ -82,7 +77,7 @@ export default function LoginClient() {
             </p>
           )}
         </div>
-      </motion.div>
+      </div>
     </main>
   );
 }

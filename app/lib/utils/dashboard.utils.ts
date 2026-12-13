@@ -10,9 +10,11 @@ export async function requireAdmin() {
   return actor;
 }
 
-// "/" and "/portfolio" are statically rendered from project data — without
-// this, edits (and deletions) don't reach the public site until a redeploy.
+// "/", "/portfolio" and each project page are statically rendered from
+// project data — without this, edits (and deletions) don't reach the public
+// site until a redeploy.
 export function revalidatePublicProjectPages() {
   revalidatePath("/");
   revalidatePath("/portfolio");
+  revalidatePath("/portfolio/[title]", "page");
 }

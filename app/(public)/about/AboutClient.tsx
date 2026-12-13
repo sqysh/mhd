@@ -15,7 +15,7 @@ export function AboutClient({
   description: string;
 }) {
   return (
-    <>
+    <main>
       <PageHero
         title="About"
         src="/images/about.jpg"
@@ -28,6 +28,6 @@ export function AboutClient({
       <DreamCta />
       <OfferingsShowcase />
       <AboutFooterBanner />
-    </>
+    </main>
   );
 }
