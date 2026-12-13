@@ -47,7 +47,7 @@ export default function Feature() {
           >
             <motion.div
               style={reduce ? undefined : { y: imageY }}
-              className="absolute inset-x-0 top-[-10%] h-[120%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+              className="absolute inset-x-0 top-[-10%] h-[120%] will-change-transform"
             >
               <Picture
                 src="/images/about-feature.jpeg"

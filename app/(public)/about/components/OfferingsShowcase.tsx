@@ -55,20 +55,20 @@ export default function OfferingsShowcase() {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={container}
-          className="mt-12 grid grid-cols-2 gap-4 sm:mt-16 sm:gap-5 lg:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-3 sm:gap-5"
         >
           {OFFERINGS.map(({ img, alt, title, subtitle, href }, i) => (
             <motion.li key={title} variants={rise}>
               <Link
                 href={href}
                 aria-label={`See ${title} projects`}
-                className="group relative block aspect-3/4 w-full overflow-hidden focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group relative block aspect-16/10 w-full overflow-hidden sm:aspect-3/4 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <Picture
                   src={img}
                   alt={alt}
                   fill
-                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  sizes="(min-width: 640px) 33vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
 

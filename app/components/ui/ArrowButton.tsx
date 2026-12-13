@@ -66,7 +66,7 @@ export default function ArrowButton({
       href={href}
       aria-label={ariaLabel}
       style={style}
-      className={`group inline-flex items-center font-display uppercase tracking-[0.06em] transition-colors duration-300 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent ${s.box} ${s.text} ${VARIANTS[variant]} ${className}`}
+      className={`group inline-flex items-center font-display uppercase tracking-[0.06em] transition-[color,background-color,scale] duration-300 active:scale-[0.97] active:duration-100 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent ${s.box} ${s.text} ${VARIANTS[variant]} ${className}`}
     >
       {children}
       {/* Arrow leads on hover: a thin line draws out from the label and the

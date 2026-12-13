@@ -78,7 +78,7 @@ export default function ServicesFeatures() {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={container}
-          className="mt-12 grid grid-cols-1 gap-2 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-12 grid grid-cols-1 gap-2 min-[440px]:grid-cols-2 sm:mt-16 lg:grid-cols-4"
         >
           {SERVICES.map(({ Icon, title, blurb }) => (
             <motion.li key={title} variants={rise}>

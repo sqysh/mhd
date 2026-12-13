@@ -33,7 +33,7 @@ export default function InnerHeader() {
               aria-label="MHD Custom home"
               className="block text-bone transition-colors hover:text-accent focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
-              <MhdLogo className="h-8 w-auto sm:h-20" aria-hidden="true" />
+              <MhdLogo className="h-8 w-auto sm:h-14 lg:h-20" aria-hidden="true" />
             </Link>
           </motion.div>
 

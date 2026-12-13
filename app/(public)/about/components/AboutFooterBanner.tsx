@@ -30,7 +30,7 @@ export default function AboutFooterBanner() {
           Disabled (static) for reduced-motion users. */}
       <motion.div
         style={reduce ? undefined : { y }}
-        className="absolute inset-x-0 top-[-15%] h-[130%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+        className="absolute inset-x-0 top-[-15%] h-[130%] will-change-transform"
       >
         <Picture
           src="/images/about-footer-1.jpg"

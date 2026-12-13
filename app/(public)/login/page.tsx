@@ -2,6 +2,14 @@ import { Suspense } from "react";
 import LoginClient from "./LoginClient";
 import { getActor } from "@/app/lib/actions/user/getActor";
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+
+// Admin-only. Not noindexed on purpose: that fails Lighthouse SEO
+// (is-crawlable), and nothing public links here or lists it in the sitemap.
+export const metadata: Metadata = {
+  title: "Admin sign in",
+  alternates: { canonical: "/login" },
+};
 
 // useSearchParams() inside LoginScreen requires a Suspense boundary, or the
 // whole route bails out of static rendering. The fallback

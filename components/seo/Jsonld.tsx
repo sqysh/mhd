@@ -1,10 +1,14 @@
-// LocalBusiness structured data for a local cabinetry contractor.
-// Render once in the root layout, inside <body>. Uses next/script strategy
-// so it doesn't block rendering. Update the placeholder fields with real data.
+// LocalBusiness structured data for a local cabinetry contractor — what Google
+// uses for the business panel (name, phone, hours, area). Rendered once in the
+// root layout as a plain inline script, so it's in the server HTML crawlers
+// read first.
 
-import Script from "next/script";
-
-const SITE_URL = "https://www.mhdcustom.com";
+import {
+  EMAIL,
+  PHONE_HREF,
+  SITE_URL,
+  SOCIALS,
+} from "@/app/lib/constants/common.constants";
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -14,29 +18,36 @@ const localBusiness = {
   description:
     "Bespoke cabinetry and fine woodwork built to the millimeter for homes and commercial spaces across the North Shore.",
   url: SITE_URL,
-  telephone: "+1-781-555-0142",
-  email: "hello@mhdcustom.com",
+  telephone: PHONE_HREF.replace("tel:", ""),
+  email: EMAIL,
   image: `${SITE_URL}/og-image.jpg`,
+  logo: `${SITE_URL}/favicon-180x180.png`,
   priceRange: "$$$",
+  founder: { "@type": "Person", name: "Jackson Rogers" },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Lynn",
     addressRegion: "MA",
     addressCountry: "US",
   },
-  areaServed: { "@type": "Place", name: "North Shore, Massachusetts" },
-  sameAs: [
-    // Add real profiles when available:
-    // "https://www.instagram.com/...",
+  areaServed: [
+    { "@type": "Place", name: "North Shore, Massachusetts" },
+    { "@type": "Place", name: "Greater Boston" },
   ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
+  ],
+  sameAs: SOCIALS.map((s) => s.href),
 };
 
 export default function JsonLd() {
   return (
-    <Script
-      id="ld-localbusiness"
+    <script
       type="application/ld+json"
-      strategy="afterInteractive"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
     />
   );

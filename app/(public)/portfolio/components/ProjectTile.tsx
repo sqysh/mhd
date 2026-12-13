@@ -50,7 +50,7 @@ export function ProjectTile({
         href={`/portfolio/${project.title}`}
         onMouseMove={reduce ? undefined : onMove}
         onMouseLeave={reduce ? undefined : onLeave}
-        className={`group relative block h-full w-full overflow-hidden ${heightClass} max-sm:cursor-pointer focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent`}
+        className={`group relative block h-full w-full overflow-hidden ${heightClass} focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent`}
       >
         <Picture
           fill
@@ -60,14 +60,16 @@ export function ProjectTile({
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
 
-        {/* Subtle gradient so the static mobile label reads */}
+        {/* Subtle gradient so the static touch label reads */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-ink/70 to-transparent sm:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-ink/70 to-transparent pointer-fine:hidden"
         />
 
-        {/* Mobile/touch: static label at the bottom (no cursor to follow) */}
-        <span className="pointer-events-none absolute bottom-0 left-0 p-4 sm:hidden">
+        {/* Touch: static label at the bottom (no cursor to follow). Keyed to
+            the pointer, not width: the iPhone Duo inner screen is tablet-wide
+            but still touch-only. */}
+        <span className="pointer-events-none absolute bottom-0 left-0 p-4 pointer-fine:hidden">
           <span className="block font-display text-base uppercase leading-tight tracking-[0.04em] text-bone">
             {project.title}
           </span>
@@ -78,7 +80,7 @@ export function ProjectTile({
           )}
         </span>
 
-        {/* Desktop: cursor-following floating label with wipe reveal */}
+        {/* Mouse: cursor-following floating label with wipe reveal */}
         <span
           ref={floatRef}
           aria-hidden="true"
@@ -96,7 +98,7 @@ export function ProjectTile({
             marginLeft: "0.75rem",
             willChange: "translate",
           }}
-          className="z-10 hidden w-max max-w-[80%] bg-bone px-4 py-3 text-left dark:bg-ink sm:block"
+          className="z-10 hidden w-max max-w-[80%] bg-bone px-4 py-3 text-left dark:bg-ink pointer-fine:block"
         >
           <span className="block font-display text-base uppercase leading-tight tracking-[0.04em] text-ink dark:text-bone">
             {project.title}

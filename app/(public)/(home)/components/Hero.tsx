@@ -34,11 +34,11 @@ export default function Hero() {
       {/* Background image — decorative, so empty alt. Real meaning is in the text.
           hero-zoom: slow 10s push on load. The parallax wrapper adds the
           scroll-linked drift on top (oversized so edges never expose).
-          Static on mobile and for reduced motion. */}
+          Static for reduced motion. */}
       <motion.div
         aria-hidden="true"
         style={reduce ? undefined : { y: imageY }}
-        className="absolute inset-x-0 top-[-9%] h-[118%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+        className="absolute inset-x-0 top-[-9%] h-[118%] will-change-transform"
       >
         <Picture
           priority
@@ -62,7 +62,7 @@ export default function Hero() {
       {/* Content — lingers slower than the page scroll, then fades out */}
       <motion.div
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="relative z-10 flex min-h-svh flex-col items-center justify-center px-4 pb-20 pt-40 text-center will-change-transform sm:px-6 sm:pt-44"
+        className="relative z-10 flex min-h-svh flex-col items-center justify-center px-4 pb-20 pt-40 text-center will-change-transform sm:px-6 sm:pt-44 short:pb-8 short:pt-28"
       >
         <h1
           id="hero-heading"
@@ -107,11 +107,12 @@ export default function Hero() {
         </span>
       </motion.div>
 
-      {/* Scroll cue (decorative) — gentle continuous travel down the line */}
+      {/* Scroll cue (decorative) — gentle continuous travel down the line.
+          Hidden on short landscape screens, where it would hit the CTA. */}
       <motion.div
         aria-hidden="true"
         style={reduce ? undefined : { opacity: contentOpacity }}
-        className="hero-rise-item absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-3"
+        className="hero-rise-item absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-3 short:hidden"
         // animationDelay drives the initial rise-in; the line pulse is below
       >
         <span className="uppercase text-[17px] tracking-[1px] text-bone/80">

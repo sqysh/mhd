@@ -64,7 +64,7 @@ export default function Offerings() {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={container}
-          className="mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-3 sm:gap-4 lg:gap-6"
         >
           {OFFERINGS.map((offering) => (
             <OfferingCard
@@ -124,20 +124,20 @@ function OfferingCard({
         <div ref={ref} className="relative aspect-4/3 w-full overflow-hidden">
           <motion.div
             style={reduce ? undefined : { y: imageY }}
-            className="absolute inset-x-0 top-[-8%] h-[116%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+            className="absolute inset-x-0 top-[-8%] h-[116%] will-change-transform"
           >
             <Picture
               src={img}
               alt={alt}
               fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 640px) 33vw, 100vw"
               className="h-full w-full object-cover transition-transform duration-500 ease-out scale-120 group-hover:scale-125"
             />
           </motion.div>
         </div>
 
         {/* Body */}
-        <div className="flex flex-1 flex-col items-center px-6 py-8 text-center">
+        <div className="flex flex-1 flex-col items-center px-6 py-8 text-center sm:px-4 lg:px-6">
           <h3 className="font-display text-xl uppercase tracking-[0.08em] text-fg">
             {title}
           </h3>

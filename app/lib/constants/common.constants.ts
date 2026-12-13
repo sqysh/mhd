@@ -8,9 +8,9 @@ export const NAV = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const SITE_URL = "https://www.mhdcustomllc.com"; // ← set to the real production domain
+export const SITE_URL = "https://www.mhdcabinetry.com"; // production domain — canonicals, sitemap, JSON-LD
 export const PHONE = "1 781 248 2736";
-export const PHONE_HREF = "tel:+17815550142";
+export const PHONE_HREF = "tel:+17812482736";
 export const EMAIL = "jrogers@mhdcustomllc.com";
 export const SQYSH_URL = "https://sqysh.io";
 export const ANALYTICS_URL =

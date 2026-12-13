@@ -16,11 +16,15 @@ export default function Testimonials({
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
+  // Any manual navigation (arrows, dots, swipe) stops autoplay for good —
+  // the reader has taken control.
+  const [paused, setPaused] = useState(false);
   const count = testimonials.length;
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const go = useCallback(
     (next: number, direction: 1 | -1) => {
+      setPaused(true);
       setDir(direction);
       setIndex(((next % count) + count) % count); // wrap
     },
@@ -32,7 +36,7 @@ export default function Testimonials({
 
   // Autoplay — pauses on reduced motion or single item.
   useEffect(() => {
-    if (!autoplay || reduce || count <= 1) return;
+    if (!autoplay || paused || reduce || count <= 1) return;
     timer.current = setInterval(() => {
       setDir(1);
       setIndex((i) => (i + 1) % count);
@@ -40,7 +44,7 @@ export default function Testimonials({
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
-  }, [autoplay, reduce, count]);
+  }, [autoplay, paused, reduce, count]);
 
   if (count === 0) return null;
 
@@ -100,9 +104,19 @@ export default function Testimonials({
               }}
               aria-live="polite"
               aria-atomic="true"
+              // Swipe on touch: drag past ~50px (or flick) to change quote.
+              drag={count > 1 && !reduce ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.3}
+              onDragEnd={(_, { offset, velocity }) => {
+                if (offset.x < -50 || velocity.x < -400) next();
+                else if (offset.x > 50 || velocity.x > 400) prev();
+              }}
+              className="touch-pan-y"
             >
               <blockquote className="font-display text-[clamp(1.125rem,3vw,1.75rem)] uppercase leading-[1.3] tracking-[0.01em] text-fg">
-                &ldquo;{active.quote}&rdquo;
+                {/* Some saved quotes already include their own marks. */}
+                &ldquo;{active.quote.replace(/^["“”\s]+|["“”\s]+$/g, "")}&rdquo;
               </blockquote>
               <figcaption className="mt-6">
                 <span className="block font-display text-base uppercase tracking-[0.08em] text-fg">

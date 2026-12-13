@@ -77,7 +77,7 @@ export default function Materials({
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={container}
-          className="mt-12 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-3 sm:gap-5 lg:gap-8"
         >
           {materials.map(({ img, alt, title, subtitle, href }) => {
             const Card = (
@@ -87,7 +87,7 @@ export default function Materials({
                     fill
                     src={img}
                     alt={alt}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 640px) 33vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                 </div>

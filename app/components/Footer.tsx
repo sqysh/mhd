@@ -47,7 +47,7 @@ export default function Footer() {
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={container}
-          className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+          className="grid grid-cols-1 gap-10 min-[440px]:grid-cols-2 min-[440px]:gap-x-6 lg:grid-cols-4 lg:gap-8"
         >
           {/* Working hours */}
           <motion.div variants={rise}>

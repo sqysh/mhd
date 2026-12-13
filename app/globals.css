@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Short viewports: phones in landscape (iPhone Duo outer screen is 466pt
+   tall). Used to tighten hero spacing and drop decorative extras. */
+@custom-variant short (@media (max-height: 540px));
+
 /* MHD Custom — boutique cabinetry & woodwork.
    Palette: bone / charcoal / walnut / camel / brass (Fortunio reference).
    Semantic tokens flip per mode below; build against bg-surface / text-fg /
@@ -228,27 +232,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .fill-link .fill-overlay {
     transition: none;
-  }
-}
-
-/* ── Theme transition ───────────────────────────────────────────────────────
-   Smoothly cross-fades the page when light/dark flips, instead of a hard snap.
-   Applied to html/body and section-level surfaces (the things that actually
-   change with the theme). Kept off interactive elements so hovers stay snappy.
-   Honors reduced-motion. */
-
-@media (prefers-reduced-motion: no-preference) {
-  html,
-  body,
-  header,
-  section,
-  footer,
-  main,
-  aside {
-    transition:
-      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 

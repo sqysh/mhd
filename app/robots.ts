@@ -2,12 +2,12 @@
 // SEO category checks the page isn't blocked and that robots is valid.
 
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://www.mhdcustom.com";
+import { SITE_URL } from "./lib/constants/common.constants";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // Admin and auth routes have nothing to index.
+    rules: { userAgent: "*", allow: "/", disallow: ["/dashboard", "/api/"] },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

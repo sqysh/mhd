@@ -41,31 +41,35 @@ export function ProjectDetailClient({
         </Link>
 
         {/* ── Top: featured image left + meta right ─────────────────────── */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr] lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           {/* Featured image */}
           {featured && (
             // CSS entrance, not a framer reveal: this is the LCP image, and a
             // reveal keeps it at opacity 0 until hydration.
-            <div className="hero-rise-item relative aspect-square w-full overflow-hidden">
+            <div className="hero-rise-item relative aspect-4/3 w-full overflow-hidden md:aspect-square">
               <Picture
                 fill
                 src={featured.url}
                 alt={featured.alt ?? project.title}
                 priority
-                sizes="(min-width: 1024px) 60vw, 100vw"
+                sizes="(min-width: 768px) 60vw, 100vw"
                 className="object-cover"
               />
             </div>
           )}
 
-          {/* Meta column — above the fold too, so same CSS entrance (a long
-              description can outsize the image and become the LCP element) */}
+          {/* Title + meta column — above the fold too, so same CSS entrance (a
+              long description can outsize the image and become the LCP
+              element). On phones it sits right under the photo. */}
           <div
-            className="hero-rise-item"
+            className="hero-rise-item lg:pt-2"
             style={{ animationDelay: "0.1s" }}
           >
+            <h1 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] uppercase leading-tight tracking-[0.02em] text-fg">
+              {project.title}
+            </h1>
             {project.description && (
-              <p className="font-sans text-base leading-relaxed text-fg-muted">
+              <p className="mt-5 font-sans text-base leading-relaxed text-fg-muted">
                 {project.description}
               </p>
             )}
@@ -106,26 +110,9 @@ export function ProjectDetailClient({
           </div>
         </div>
 
-        {/* ── Title + body ──────────────────────────────────────────────── */}
-        {/* Can sit in the first mobile viewport (short/no description), so it
-            uses the CSS entrance too — a scroll reveal would hold back LCP. */}
-        <div
-          className="hero-rise-item mt-16 max-w-3xl"
-          style={{ animationDelay: "0.15s" }}
-        >
-          <h1 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] uppercase leading-tight tracking-[0.02em] text-fg">
-            {project.title}
-          </h1>
-          {project.description && (
-            <p className="mt-5 font-sans text-base leading-relaxed text-fg-muted">
-              {project.description}
-            </p>
-          )}
-        </div>
-
         {/* ── Remaining photos ──────────────────────────────────────────── */}
         {gridPhotos.length > 0 && (
-          <div className="mt-10">
+          <div className="mt-12 sm:mt-16">
             <PhotoGrid photos={gridPhotos} lightbox />
           </div>
         )}

@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/utils/metadata.utils";
 import { listProjects } from "@/app/lib/actions/project";
 import { PortfolioClient } from "./PortfolioClient";
 import { PortfolioProject } from "@/types/project.types";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Portfolio",
+  description:
+    "Recent custom cabinetry and woodwork projects by MHD Custom — kitchens, built-ins and more across Boston's North Shore.",
+  path: "/portfolio",
+});
 
 export default async function PortfolioPage() {
   const result = await listProjects();

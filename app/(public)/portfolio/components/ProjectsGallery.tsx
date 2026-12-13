@@ -29,10 +29,15 @@ export default function ProjectsGallery({ projects }: ProjectsGalleryProps) {
       aria-label="Projects gallery"
       role="region"
     >
-      {/* ── Feature block: hero left (full height) + 2×2 right ─────────────
-          Flush (no gaps). Single column on mobile with fixed heights so the
-          fill images don't collapse. */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-[repeat(2,1fr)] sm:h-136 lg:h-240">
+      {/* ── Feature block: hero left (full height) + up to 4 cells right ────
+          Flush (no gaps). The right side adapts to how many cells there are
+          so it never leaves a hole: 1 fills it, 2 stack, 3 = one wide over
+          two, 4 = 2×2. Hero alone goes full width. */}
+      <div
+        className={`grid grid-cols-1 sm:grid-rows-[repeat(2,1fr)] sm:h-136 lg:h-240 ${
+          featureCells.length > 0 ? "sm:grid-cols-2" : ""
+        }`}
+      >
         {/* hero — spans both rows on sm+ */}
         <div className="h-64 sm:h-auto sm:row-span-2">
           <ProjectTile
@@ -43,11 +48,23 @@ export default function ProjectsGallery({ projects }: ProjectsGalleryProps) {
           />
         </div>
 
-        {/* 2×2 of the next up-to-4, flush */}
         {featureCells.length > 0 && (
-          <div className="grid grid-cols-2 sm:row-span-2 sm:h-full sm:grid-rows-[repeat(2,1fr)]">
+          <div
+            className={`grid sm:row-span-2 sm:h-full ${
+              featureCells.length === 1
+                ? "grid-cols-1"
+                : featureCells.length === 2
+                  ? "grid-cols-2 sm:grid-cols-1 sm:grid-rows-2"
+                  : "grid-cols-2 sm:grid-rows-2"
+            }`}
+          >
             {featureCells.map((project, i) => (
-              <div key={project.id} className="h-40 sm:h-auto">
+              <div
+                key={project.id}
+                className={`h-40 sm:h-auto ${
+                  featureCells.length === 3 && i === 0 ? "col-span-2" : ""
+                }`}
+              >
                 <ProjectTile
                   project={project}
                   heightClass="h-full"

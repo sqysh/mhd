@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProjectDetailClient } from "./ProjectDetailClient";
 import { getPublicProject } from "@/app/lib/actions/project/getPublicProject";
 import { getAllProjectTitles } from "@/app/lib/actions/project/getAppProjectIds";
+import { SITE_URL } from "@/app/lib/constants/common.constants";
 
 // Prerender every project so <title>/description land in <head> (dynamic
 // pages stream metadata into <body>, which flakes the SEO audit) and pages
@@ -22,12 +23,16 @@ export async function generateMetadata({
   const project = await getPublicProject(title);
   if (!project) return { title: "Project not found" };
   return {
+    alternates: {
+      canonical: `/portfolio/${encodeURIComponent(project.title)}`,
+    },
     // root layout's title template appends the site name
     title: project.title,
     description:
       project.description ||
       `Custom cabinetry project${project.location ? ` in ${project.location}` : ""} by MHD Custom.`,
     openGraph: {
+      url: `/portfolio/${encodeURIComponent(project.title)}`,
       title: `${project.title} — MHD Custom`,
       images: project.photos[0]?.url ? [{ url: project.photos[0].url }] : [],
     },
@@ -44,7 +49,7 @@ export default async function ProjectDetailPage({
 
   if (!project) notFound();
 
-  const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/portfolio/${title}`;
+  const shareUrl = `${SITE_URL}/portfolio/${encodeURIComponent(title)}`;
 
   return <ProjectDetailClient project={project} shareUrl={shareUrl} />;
 }

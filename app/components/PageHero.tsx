@@ -22,8 +22,8 @@ type PageHeroProps = {
 
 const HEIGHTS: Record<"sm" | "md" | "lg", string> = {
   sm: "min-h-[280px] sm:min-h-[340px]",
-  md: "min-h-[380px] sm:min-h-[480px]",
-  lg: "min-h-[480px] sm:min-h-[600px]",
+  md: "min-h-[380px] sm:min-h-[480px] short:min-h-[340px]",
+  lg: "min-h-[480px] sm:min-h-[600px] short:min-h-[380px]",
 };
 
 export default function PageHero({
@@ -61,10 +61,10 @@ export default function PageHero({
       className={`relative flex flex-col overflow-hidden ${HEIGHTS[height]}`}
     >
       {/* Parallax background photo — taller than the section so it can travel
-          without exposing edges. Static on mobile and for reduced motion. */}
+          without exposing edges. Static for reduced motion. */}
       <motion.div
         style={reduce ? undefined : { y }}
-        className="absolute inset-x-0 top-[-10%] h-[130%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+        className="absolute inset-x-0 top-[-10%] h-[130%] will-change-transform"
       >
         <Picture
           fill

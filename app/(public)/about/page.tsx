@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/utils/metadata.utils";
 import { AboutClient } from "./AboutClient";
 import prisma from "@/prisma/client";
 import type { PortfolioProject } from "@/types/project.types";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "MHD Custom designs, builds and installs custom cabinetry by hand in our North Shore workshop — from the first measurement to the final reveal.",
+  path: "/about",
+});
 
 /**
  * Public fetch for the homepage "Recent projects" carousel. No auth — public

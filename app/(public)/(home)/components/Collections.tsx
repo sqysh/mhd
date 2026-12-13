@@ -62,7 +62,7 @@ export default function Collections() {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={container}
-          className="mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-x-4 gap-y-8 min-[440px]:grid-cols-2 sm:mt-16 sm:gap-6 lg:grid-cols-3"
         >
           {PROJECT_TYPES.map((collection) => (
             <CollectionCard
@@ -132,22 +132,22 @@ function CollectionCard({
           >
             <motion.div
               style={reduce ? undefined : { y: imageY }}
-              className="absolute inset-x-0 top-[-12%] h-[124%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+              className="absolute inset-x-0 top-[-12%] h-[124%] will-change-transform"
             >
               <Picture
                 src={img}
                 alt={alt}
                 fill
-                sizes="(min-width: 1024px) 75vw, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 33vw, (min-width: 440px) 50vw, 100vw"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </motion.div>
           </div>
 
           {/* Caption row — name + style on the left, arrow on the right */}
-          <div className="mt-5 flex items-start justify-between gap-4">
+          <div className="mt-4 flex items-start justify-between gap-3 sm:mt-5 sm:gap-4">
             <div>
-              <h3 className="font-display text-xl uppercase tracking-[0.08em] text-fg transition-colors duration-300 group-hover:text-accent">
+              <h3 className="font-display text-lg uppercase tracking-[0.08em] text-fg transition-colors duration-300 group-hover:text-accent sm:text-xl">
                 {name}
               </h3>
               <p className="mt-1 font-sans text-sm text-fg-muted">{style}</p>

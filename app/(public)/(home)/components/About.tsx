@@ -31,11 +31,11 @@ export default function About() {
       className="relative overflow-hidden bg-camel px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
     >
       {/* Parallax texture — oversized so it can travel without exposing edges.
-          Static on mobile and for reduced motion. */}
+          Static for reduced motion. */}
       <motion.div
         aria-hidden="true"
         style={reduce ? undefined : { y: textureY }}
-        className="absolute inset-x-0 top-[-12%] h-[124%] will-change-transform max-md:top-0! max-md:h-full! max-md:translate-y-0!"
+        className="absolute inset-x-0 top-[-12%] h-[124%] will-change-transform"
       >
         <WoodGrainTexture />
       </motion.div>
@@ -70,11 +70,11 @@ export default function About() {
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={container}
-          className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
+          className="mt-12 grid grid-cols-1 gap-4 min-[440px]:grid-cols-2 sm:mt-16 sm:gap-6 lg:grid-cols-4"
         >
           {SERVICES.map(({ icon: Icon, title, blurb }) => (
             <motion.li key={title} variants={rise}>
-              <article className="group relative isolate flex h-full flex-col items-center overflow-hidden border border-line/10 bg-surface px-6 py-10 text-center">
+              <article className="group relative isolate flex h-full flex-col items-center overflow-hidden border border-line/10 bg-surface px-4 py-8 text-center sm:px-6 sm:py-10">
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-ink transition-transform duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 dark:bg-accent"
@@ -86,7 +86,7 @@ export default function About() {
                 >
                   <Icon size={44} strokeWidth={1.25} />
                 </span>
-                <h3 className="font-display text-xl uppercase tracking-[0.08em] text-fg transition-colors duration-300 group-hover:text-bone dark:group-hover:text-ink">
+                <h3 className="font-display text-lg uppercase tracking-[0.08em] text-fg transition-colors sm:text-xl duration-300 group-hover:text-bone dark:group-hover:text-ink">
                   {title}
                 </h3>
                 <p className="mt-2 font-sans text-sm text-fg-muted transition-colors duration-300 group-hover:text-bone/80 dark:group-hover:text-ink/80">
