@@ -8,6 +8,7 @@ import { EMAIL_REGEX } from "../../constants/regex.constants";
 import { CONTACT_LIMITS } from "../../constants/inquiry.constants";
 import { ContactInput } from "@/types/inquiry.types";
 import { headers } from "next/headers";
+import { checkBotId } from "botid/server";
 import { str } from "../../utils/validate.utils";
 import {
   contactAutoReplyEmail,
@@ -27,6 +28,28 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
   // Return success so the bot thinks it worked (don't tip it off).
   if (input._trap) {
     return { success: true };
+  }
+
+  // ── 1b. Vercel BotID — catches bots that skip the honeypot. ──────────────
+  // An error rather than fake success, so a person flagged by mistake knows
+  // to email instead. Fails open if BotID itself errors (honeypot and rate
+  // limit still apply); only works on Vercel, always "human" in dev.
+  try {
+    const { isBot } = await checkBotId();
+    if (isBot) {
+      return {
+        success: false,
+        error: "We couldn't verify your request. Please email us directly.",
+      };
+    }
+  } catch (error) {
+    await createLog(LogLevel.WARN, "BotID check failed on contact form", {
+      category: LogCategory.INQUIRY,
+      metadata: {
+        error: error instanceof Error ? error.message : String(error),
+      },
+      captureContext: false,
+    });
   }
 
   // ── 2. Rate limit by IP ──────────────────────────────────────────────────
