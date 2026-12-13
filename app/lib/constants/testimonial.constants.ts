@@ -26,3 +26,11 @@ export const FALLBACK: TestimonialRecord[] = [
     company: "Beverly, MA",
   },
 ];
+
+// Server-side caps on testimonial fields (validate.utils).
+export const TESTIMONIAL_LIMITS = {
+  name: 120,
+  title: 120,
+  company: 160,
+  quote: 2000,
+} as const;

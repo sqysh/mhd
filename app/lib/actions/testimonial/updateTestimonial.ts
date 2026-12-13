@@ -1,5 +1,6 @@
 "use server";
 
+import { isId, parseTestimonialInput } from "../../utils/validate.utils";
 import { revalidatePath } from "next/cache";
 import prisma from "@/prisma/client";
 import { LogLevel, LogCategory } from "@prisma/client";
@@ -18,24 +19,14 @@ export async function updateTestimonial(
   const actor = await requireAdmin();
   if (!actor) return { success: false, error: "Not authorized." };
 
-  const name = input.name?.trim();
-  const quote = input.quote?.trim();
-
-  if (!name || !quote) {
-    return { success: false, error: "Name and quote are required." };
-  }
+  if (!isId(id)) return { success: false, error: "Testimonial not found." };
+  const parsed = parseTestimonialInput(input);
+  if (!parsed.success) return parsed;
 
   try {
     const row = await prisma.testimonial.update({
       where: { id },
-      data: {
-        name,
-        title: input.title?.trim() || null,
-        company: input.company?.trim() || null,
-        quote,
-        order: input.order ?? 0,
-        isVisible: input.isVisible ?? true,
-      },
+      data: parsed.data,
       select: {
         id: true,
         name: true,

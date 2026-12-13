@@ -1,5 +1,6 @@
 "use server";
 
+import { str } from "../../utils/validate.utils";
 import { Result, UserRecord } from "@/types/user.types";
 import { LogCategory, LogLevel, Role } from "@prisma/client";
 import { requireAdmin } from "../../utils/dashboard.utils";
@@ -24,7 +25,7 @@ export async function grantAdmin(
     return { success: false, error: "Invalid role." };
   }
 
-  const normalized = email.trim().toLowerCase();
+  const normalized = str(email).toLowerCase();
   if (!EMAIL_REGEX.test(normalized)) {
     return { success: false, error: "Enter a valid email address." };
   }

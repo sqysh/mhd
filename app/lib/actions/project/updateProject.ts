@@ -1,5 +1,6 @@
 "use server";
 
+import { isId, parseProjectInput } from "../../utils/validate.utils";
 import { revalidatePath } from "next/cache";
 import prisma from "@/prisma/client";
 import { LogLevel, LogCategory } from "@prisma/client";
@@ -18,17 +19,14 @@ export async function updateProject(
   const actor = await requireAdmin();
   if (!actor) return { success: false, error: "Not authorized." };
 
-  const title = input.title?.trim();
-  if (!title) return { success: false, error: "Title is required." };
+  if (!isId(id)) return { success: false, error: "Project not found." };
+  const parsed = parseProjectInput(input);
+  if (!parsed.success) return parsed;
 
   try {
     const row = await prisma.project.update({
       where: { id },
-      data: {
-        title,
-        location: input.location?.trim() || null,
-        description: input.description?.trim() || null,
-      },
+      data: parsed.data,
       select: projectSelect,
     });
     await createLog(

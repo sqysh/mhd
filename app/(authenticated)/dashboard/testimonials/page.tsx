@@ -1,7 +1,14 @@
 import { listTestimonials } from "@/app/lib/actions/testimonial/listTestimonials";
+import { requireAdmin } from "@/app/lib/utils/dashboard.utils";
+import { redirect } from "next/navigation";
 import TestimonialsClient from "./TestimonialsClient";
 
 export default async function TestimonialsPage() {
+  // Own check, not just the layout's: layouts don't re-run on every
+  // navigation, and this reads hidden testimonials.
+  const actor = await requireAdmin();
+  if (!actor) redirect("/login");
+
   const res = await listTestimonials({ includeHidden: true });
 
   if (!res.success) {

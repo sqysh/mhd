@@ -1,5 +1,6 @@
 "use server";
 
+import { isId } from "../../utils/validate.utils";
 import { Result } from "@/types/user.types";
 import { requireAdmin } from "../../utils/dashboard.utils";
 import prisma from "@/prisma/client";
@@ -14,6 +15,7 @@ export async function revokeAdmin(userId: string): Promise<Result> {
   if (actor.role !== "SUPER_USER") {
     return { success: false, error: "Only a super user can remove admins." };
   }
+  if (!isId(userId)) return { success: false, error: "User not found." };
   // Don't let someone revoke themselves (avoids locking yourself out).
   if (actor.id === userId) {
     return { success: false, error: "You can't revoke your own access." };

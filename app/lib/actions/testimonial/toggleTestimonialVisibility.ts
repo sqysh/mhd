@@ -1,5 +1,6 @@
 "use server";
 
+import { isId } from "../../utils/validate.utils";
 import { Result } from "@/types/testimonial.types";
 import { requireAdmin } from "../../utils/dashboard.utils";
 import prisma from "@/prisma/client";
@@ -13,6 +14,9 @@ export async function toggleTestimonialVisibility(
 ): Promise<Result> {
   const actor = await requireAdmin();
   if (!actor) return { success: false, error: "Not authorized." };
+  if (!isId(id) || typeof isVisible !== "boolean") {
+    return { success: false, error: "Could not update visibility." };
+  }
 
   try {
     const row = await prisma.testimonial.update({

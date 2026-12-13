@@ -8,7 +8,7 @@ import { EMAIL_REGEX } from "../../constants/regex.constants";
 import { CONTACT_LIMITS } from "../../constants/inquiry.constants";
 import { ContactInput } from "@/types/inquiry.types";
 import { headers } from "next/headers";
-import { checkRateLimit } from "../../utils/dashboard.utils";
+import { str } from "../../utils/validate.utils";
 import {
   contactAutoReplyEmail,
   contactNotifyEmail,
@@ -16,9 +16,9 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
+const MAX_PER_IP_PER_HOUR = 3;
 
 type Result = { success: true } | { success: false; error: string };
 
@@ -30,14 +30,22 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
   }
 
   // ── 2. Rate limit by IP ──────────────────────────────────────────────────
+  // Counted from the DB, not memory: function instances don't share memory
+  // and reset on cold starts. Vercel overwrites x-forwarded-for, so the
+  // client can't spoof it.
   const headersList = await headers();
-  const ip =
+  const ip = (
     headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     headersList.get("x-real-ip") ??
-    "unknown";
+    "unknown"
+  ).slice(0, 45);
 
-  const { allowed } = checkRateLimit(ip);
-  if (!allowed) {
+  const recentFromIp = await prisma.inquiry
+    .count({
+      where: { ip, createdAt: { gte: new Date(Date.now() - HOUR_MS) } },
+    })
+    .catch(() => 0);
+  if (recentFromIp >= MAX_PER_IP_PER_HOUR) {
     return {
       success: false,
       error: "Too many submissions. Please try again in an hour.",
@@ -79,7 +87,7 @@ export async function submitContactForm(input: ContactInput): Promise<Result> {
 
     // Persist the inquiry
     const inquiry = await prisma.inquiry.create({
-      data: { ...payload, status: "NEW" },
+      data: { ...payload, ip, status: "NEW" },
     });
 
     // notify Jackson

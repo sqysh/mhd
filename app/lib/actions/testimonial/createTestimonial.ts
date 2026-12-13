@@ -1,5 +1,6 @@
 "use server";
 
+import { parseTestimonialInput } from "../../utils/validate.utils";
 import {
   Result,
   TestimonialInput,
@@ -17,23 +18,12 @@ export async function createTestimonial(
   const actor = await requireAdmin();
   if (!actor) return { success: false, error: "Not authorized." };
 
-  const name = input.name?.trim();
-  const quote = input.quote?.trim();
-
-  if (!name || !quote) {
-    return { success: false, error: "Name and quote are required." };
-  }
+  const parsed = parseTestimonialInput(input);
+  if (!parsed.success) return parsed;
 
   try {
     const row = await prisma.testimonial.create({
-      data: {
-        name,
-        title: input.title?.trim() || null,
-        company: input.company?.trim() || null,
-        quote,
-        order: input.order ?? 0,
-        isVisible: input.isVisible ?? true,
-      },
+      data: parsed.data,
       select: {
         id: true,
         name: true,

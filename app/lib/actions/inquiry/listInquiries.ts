@@ -3,13 +3,18 @@
 import { InquiryStatus } from "@prisma/client";
 import { requireAdmin } from "../../utils/dashboard.utils";
 import prisma from "@/prisma/client";
+import { VALID_STATUSES } from "../../constants/inquiry.constants";
 
 /** List inquiries, optionally filtered by status, newest first. */
 export async function listInquiries(status?: InquiryStatus | "ALL") {
   const actor = await requireAdmin();
   if (!actor) return { success: false as const, error: "Unauthorized" };
 
-  const where = status && status !== "ALL" ? { status } : {};
+  // only a known status string may reach `where` (an object would be a filter)
+  const where =
+    status && status !== "ALL" && VALID_STATUSES.includes(status)
+      ? { status }
+      : {};
 
   const inquiries = await prisma.inquiry
     .findMany({

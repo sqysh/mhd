@@ -1,5 +1,6 @@
 "use server";
 
+import { isId } from "../../utils/validate.utils";
 import { InquiryStatus } from "@prisma/client";
 import { requireAdmin } from "../../utils/dashboard.utils";
 import { VALID_STATUSES } from "../../constants/inquiry.constants";
@@ -11,6 +12,7 @@ export async function updateInquiryStatus(id: string, status: InquiryStatus) {
   const actor = await requireAdmin();
   if (!actor) return { success: false as const, error: "Unauthorized" };
 
+  if (!isId(id)) return { success: false as const, error: "Inquiry not found" };
   if (!VALID_STATUSES.includes(status)) {
     return { success: false as const, error: "Invalid status" };
   }

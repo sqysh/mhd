@@ -1,5 +1,6 @@
 "use server";
 
+import { isId, str } from "../../utils/validate.utils";
 import { NewPhoto, ProjectPhotoRecord, Result } from "@/types/project.types";
 import {
   requireAdmin,
@@ -10,6 +11,7 @@ import { photoSelect } from "../../selects/projects.selects";
 import { createLog } from "../../utils/log.server.utils";
 import { LogCategory, LogLevel } from "@prisma/client";
 import { revalidatePath } from "next/cache";
+import { PROJECT_LIMITS } from "../../constants/project.constants";
 
 const STORAGE_URL_PREFIX =
   "https://firebasestorage.googleapis.com/v0/b/mhd-custom.firebasestorage.app/o/";
@@ -25,13 +27,19 @@ export async function addProjectPhotos(
 ): Promise<Result<ProjectPhotoRecord[]>> {
   const actor = await requireAdmin();
   if (!actor) return { success: false, error: "Not authorized." };
+  if (!isId(projectId)) return { success: false, error: "Project not found." };
   if (!Array.isArray(photos) || photos.length === 0) {
     return { success: false, error: "No photos to add." };
   }
+  if (photos.length > PROJECT_LIMITS.photosPerRequest) {
+    return { success: false, error: "Too many photos at once." };
+  }
   // only accept download URLs from our own bucket
   const fromOurBucket = (url: unknown) =>
-    typeof url === "string" && url.startsWith(STORAGE_URL_PREFIX);
-  if (!photos.every((p) => fromOurBucket(p.url))) {
+    typeof url === "string" &&
+    url.length <= 2048 &&
+    url.startsWith(STORAGE_URL_PREFIX);
+  if (!photos.every((p) => fromOurBucket(p?.url))) {
     return { success: false, error: "Invalid photo URL." };
   }
 
@@ -48,7 +56,7 @@ export async function addProjectPhotos(
       data: photos.map((p) => ({
         projectId,
         url: p.url,
-        alt: p.alt?.trim() || null,
+        alt: str(p.alt).slice(0, PROJECT_LIMITS.alt) || null,
         order: order++,
       })),
     });
