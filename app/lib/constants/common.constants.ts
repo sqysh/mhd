@@ -12,7 +12,7 @@ export const SITE_URL = "https://www.mhdcabinetry.com"; // production domain —
 export const PHONE = "1 781 248 2736";
 export const PHONE_HREF = "tel:+17812482736";
 export const EMAIL = "jrogers@mhdcustomllc.com";
-export const SQYSH_URL = "https://www.sqysh.com";
+export const SQYSH_URL = "https://www.sqysh.com/?utm_source=mhdcabinetry&utm_medium=referral&utm_campaign=client_footer";
 export const ANALYTICS_URL =
   "https://analytics.google.com/analytics/web/provision/?authuser=1#/a398431180p542336020/reports/intelligenthome";
 export const RESEND_FROM_EMAIL = "noreply@mhdcustomllc.com";
