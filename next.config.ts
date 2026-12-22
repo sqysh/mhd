@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Security headers for MHD Custom (Next.js / Vercel / Firebase Storage / Resend).
+ * Security headers for MHD Custom (Next.js / Vercel / Vercel Blob / Resend).
  *
  * Merge the `headers()` function and `securityHeaders` array into your existing
  * next.config.js (or .ts). If you already have a `headers()`, just add these
@@ -10,7 +10,8 @@ import type { NextConfig } from "next";
  * The Content-Security-Policy is the fiddly one — it controls what the browser
  * is allowed to load. The values below are scoped to what MHD actually uses:
  *   - self (your own domain)
- *   - Firebase Storage (project images): firebasestorage.googleapis.com
+ *   - Vercel Blob (project images): *.public.blob.vercel-storage.com, plus
+ *     vercel.com/api/blob for uploads from the dashboard
  *   - Google Fonts: fonts.googleapis.com (CSS) + fonts.gstatic.com (font files)
  *   - Vercel Analytics/Insights (if used): *.vercel-insights.com / vercel-scripts.com
  * If something stops loading after you add this, the browser console will tell
@@ -24,8 +25,8 @@ const ContentSecurityPolicy = `
   script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval'" : ""} https://va.vercel-scripts.com https://www.googletagmanager.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com data:;
-  img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleapis.com https://www.google-analytics.com https://www.googletagmanager.com;
-  connect-src 'self' https://firebasestorage.googleapis.com https://*.googleapis.com https://vitals.vercel-insights.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com;
+  img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://*.googleapis.com https://www.google-analytics.com https://www.googletagmanager.com;
+  connect-src 'self' https://vercel.com https://*.blob.vercel-storage.com https://*.googleapis.com https://vitals.vercel-insights.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com;
   frame-ancestors 'none';
   base-uri 'self';
   form-action 'self';
@@ -87,7 +88,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
+        hostname: "4kmv4hmvojwju7s4.public.blob.vercel-storage.com",
       },
     ],
   },

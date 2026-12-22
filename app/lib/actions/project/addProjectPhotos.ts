@@ -12,12 +12,12 @@ import { createLog } from "../../utils/log.server.utils";
 import { LogCategory, LogLevel } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { PROJECT_LIMITS } from "../../constants/project.constants";
+import { BLOB_ORIGIN } from "../../constants/blob.constants";
 
-const STORAGE_URL_PREFIX =
-  "https://firebasestorage.googleapis.com/v0/b/mhd-custom.firebasestorage.app/o/";
+const STORAGE_URL_PREFIX = `${BLOB_ORIGIN}/`;
 
 /**
- * Add photos to a project. The files are uploaded to Firebase on the client;
+ * Add photos to a project. The files are uploaded to Vercel Blob on the client;
  * this persists the resulting URLs. New photos are appended after existing ones
  * (order continues from the current max).
  */
@@ -34,7 +34,7 @@ export async function addProjectPhotos(
   if (photos.length > PROJECT_LIMITS.photosPerRequest) {
     return { success: false, error: "Too many photos at once." };
   }
-  // only accept download URLs from our own bucket
+  // only accept URLs from our own Blob store
   const fromOurBucket = (url: unknown) =>
     typeof url === "string" &&
     url.length <= 2048 &&

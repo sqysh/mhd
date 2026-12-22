@@ -10,7 +10,7 @@ import {
   Loader2,
   Save,
 } from "lucide-react";
-import uploadFileToFirebase from "@/app/lib/utils/firebase.utils";
+import uploadFile from "@/app/lib/utils/blob.utils";
 import Picture from "@/app/components/ui/Picture";
 import type {
   ProjectPhotoRecord,
@@ -75,13 +75,13 @@ export default function ProjectEditorClient({
     // upload all in parallel, each updating its own progress row
     const results = await Promise.allSettled(
       files.map((file, i) => {
-        // uniquify the path so same-named files don't overwrite in Firebase
+        // uniquify the path so same-named files don't overwrite in Blob
         const unique = new File(
           [file],
           `${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name}`,
           { type: file.type },
         );
-        return uploadFileToFirebase(
+        return uploadFile(
           unique,
           (p) =>
             setUploads((prev) =>
