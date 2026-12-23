@@ -2,7 +2,7 @@
 
 Marketing site and platform for MHD Custom — boutique custom cabinetry and fine
 woodwork on Boston's North Shore. Designed, built, and maintained by
-[Sqysh Studio](https://sqysh.io).
+[Sqysh Studio](https://sqysh.com).
 
 > **Proprietary — all rights reserved.**
 > Property of Sqysh and MHD Custom. Private, not open source, and not
